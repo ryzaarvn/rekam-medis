@@ -236,10 +236,18 @@ export function renderLogsTableRows(tbody, logs) {
     });
 }
 
-export function getExpectedWalletAddress() {
-    const raw = document.body?.dataset?.expectedWallet ?? '';
+function readNormalizedDatasetValue(key) {
+    const raw = document.body?.dataset?.[key] ?? '';
 
     return raw.trim() !== '' ? raw.trim().toLowerCase() : null;
+}
+
+export function getExpectedWalletAddress() {
+    return readNormalizedDatasetValue('expectedWallet');
+}
+
+export function getConfiguredContractAddress() {
+    return readNormalizedDatasetValue('contractAddress');
 }
 
 export function getConfiguredChainId() {

@@ -16,6 +16,7 @@
     data-page="@yield('page', 'dashboard')"
     data-expected-wallet="{{ auth()->user()?->wallet_address }}"
     data-chain-id="{{ config('blockchain.chain_id') }}"
+    data-contract-address="{{ config('blockchain.contract_address') }}"
 >
     <div class="app-wrapper">
         <aside class="sidebar" id="appSidebar">

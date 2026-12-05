@@ -3,6 +3,7 @@ import {
     consumeFlashAlert,
     formatBlockchainError,
     getConfiguredChainId,
+    getConfiguredContractAddress,
     getExpectedWalletAddress,
     initTopbarWallet,
     renderLogsTableRows,
@@ -47,6 +48,7 @@ function bindAdminOnchainButtons({ walletDatasetKey, nameDatasetKey, registerFn,
     const alertBox = document.getElementById('globalBlockchainAlert');
     const expectedWalletAddress = getExpectedWalletAddress();
     const expectedChainId = getConfiguredChainId();
+    const contractAddress = getConfiguredContractAddress();
 
     consumeFlashAlert(alertBox);
 
@@ -60,6 +62,7 @@ function bindAdminOnchainButtons({ walletDatasetKey, nameDatasetKey, registerFn,
             const options = {
                 expectedWalletAddress,
                 expectedChainId,
+                contractAddress,
                 onStage: (stage) => setButtonStage(button, stage),
             };
 
@@ -206,6 +209,7 @@ function initDokterCreateForm() {
                 {
                     expectedWalletAddress: getExpectedWalletAddress(),
                     expectedChainId: getConfiguredChainId(),
+                    contractAddress: getConfiguredContractAddress(),
                     onStage: (stage) => setButtonStage(submitBtn, stage),
                 },
             );
@@ -266,6 +270,7 @@ function initDokterEditForm() {
                 {
                     expectedWalletAddress: getExpectedWalletAddress(),
                     expectedChainId: getConfiguredChainId(),
+                    contractAddress: getConfiguredContractAddress(),
                     onStage: (stage) => setButtonStage(submitBtn, stage),
                 },
             );
@@ -430,6 +435,7 @@ function initPasienAuthorizations() {
     const alertBox = document.getElementById('authActionAlert');
     const expectedWalletAddress = getExpectedWalletAddress();
     const expectedChainId = getConfiguredChainId();
+    const contractAddress = getConfiguredContractAddress();
 
     consumeFlashAlert(alertBox);
 
@@ -448,6 +454,7 @@ function initPasienAuthorizations() {
                 const options = {
                     expectedWalletAddress,
                     expectedChainId,
+                    contractAddress,
                     onStage: (stage) => setButtonStage(button, stage),
                 };
 

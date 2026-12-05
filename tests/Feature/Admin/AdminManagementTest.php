@@ -679,3 +679,20 @@ it('rejects registering the smart contract admin wallet address as a doctor or p
         ->assertRedirect(route('admin.patients.index'))
         ->assertSessionHasErrors('wallet_address');
 });
+
+it('renders the backend blockchain contract address and chain id on the dashboard layout', function () {
+    $admin = makeAdminUser();
+
+    $this->actingAs($admin)
+        ->get(route('admin.doctors.index'))
+        ->assertOk()
+        ->assertSee('data-contract-address="0x6d1c13645e2b1ca4f4dfb6a4bbd22daa8072f4a4"', false)
+        ->assertSee('data-chain-id="11155111"', false);
+
+    Config::set('blockchain.contract_address', '0xfdf81c3d7066eb00bc01035cacd7db0051fc3824');
+
+    $this->actingAs($admin)
+        ->get(route('admin.doctors.index'))
+        ->assertOk()
+        ->assertSee('data-contract-address="0xfdf81c3d7066eb00bc01035cacd7db0051fc3824"', false);
+});

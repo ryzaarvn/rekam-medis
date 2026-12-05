@@ -72,12 +72,24 @@ export function normalizeBytes32(bytes32Hex) {
     return normalized;
 }
 
-function resolveContractAddress(contractAddress = CONTRACT_ADDRESS) {
-    if (!contractAddress) {
+function getRuntimeContractAddress() {
+    if (typeof document === 'undefined') {
+        return null;
+    }
+
+    const raw = document.body?.dataset?.contractAddress ?? '';
+
+    return raw.trim() !== '' ? raw.trim() : null;
+}
+
+function resolveContractAddress(contractAddress) {
+    const resolved = contractAddress ?? getRuntimeContractAddress() ?? CONTRACT_ADDRESS;
+
+    if (!resolved) {
         throw new Error('VITE_CONTRACT_ADDRESS belum dikonfigurasi pada environment.');
     }
 
-    return normalizeAddress(contractAddress);
+    return normalizeAddress(resolved);
 }
 
 function resolveEthereumProvider(ethereum) {
@@ -177,7 +189,7 @@ export async function getWritableContract(options = {}) {
 export async function getReadOnlyContract({
     provider = null,
     ethereum = null,
-    contractAddress = CONTRACT_ADDRESS,
+    contractAddress = undefined,
     expectedChainId = SEPOLIA_CHAIN_ID,
 } = {}) {
     const resolvedAddress = resolveContractAddress(contractAddress);
